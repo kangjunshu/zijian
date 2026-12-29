@@ -130,3 +130,76 @@ export const PLATE_VERTICAL_PAPER = svgDataUrl(`
   <path d="M220 960 Q450 760 680 960" fill="none" stroke="#6f6353" stroke-width="1.5" opacity="0.45"/>
 </svg>
 `.trim());
+
+export const PLATE_HARBOR_CRANE = svgDataUrl(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c9ccd0"/>
+      <stop offset="68%" stop-color="#e3e1dc"/>
+      <stop offset="100%" stop-color="#c6c2ba"/>
+    </linearGradient>
+    <filter id="hg"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.08 0"/></filter>
+  </defs>
+  <rect width="1200" height="540" fill="url(#hsky)"/>
+  <rect y="540" width="1200" height="260" fill="#2f353a"/>
+  <g fill="#1c1f22" opacity="0.9">
+    <rect x="190" y="180" width="14" height="360"/>
+    <rect x="240" y="210" width="12" height="330"/>
+    <polygon points="190,188 520,120 524,132 190,206"/>
+    <line x1="204" y1="188" x2="252" y2="275" stroke="#1c1f22" stroke-width="4"/>
+    <line x1="204" y1="270" x2="252" y2="355" stroke="#1c1f22" stroke-width="4"/>
+    <line x1="204" y1="350" x2="252" y2="435" stroke="#1c1f22" stroke-width="4"/>
+    <line x1="485" y1="130" x2="485" y2="375" stroke="#1c1f22" stroke-width="2.5"/>
+    <rect x="462" y="375" width="46" height="14"/>
+    <rect x="760" y="260" width="11" height="280" opacity="0.58"/>
+    <polygon points="760,266 1010,214 1012,222 760,278" opacity="0.58"/>
+    <rect x="820" y="458" width="210" height="82" fill="#272a2e"/>
+    <rect x="850" y="430" width="120" height="28" fill="#464a4f"/>
+  </g>
+  <g stroke="#d8d5ce" stroke-opacity="0.24" stroke-width="1.5">
+    <line x1="120" y1="590" x2="410" y2="590"/>
+    <line x1="210" y1="622" x2="640" y2="622"/>
+    <line x1="520" y1="668" x2="980" y2="668"/>
+  </g>
+  <rect width="1200" height="800" filter="url(#hg)"/>
+</svg>
+`.trim());
+
+export const PLATE_SQUARE_COURTYARD = svgDataUrl(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+  <defs>
+    <filter id="sq"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.06 0"/></filter>
+  </defs>
+  <rect width="1000" height="1000" fill="#e6e2d9"/>
+  <rect x="0" y="0" width="380" height="1000" fill="#262421"/>
+  <rect x="380" y="0" width="620" height="620" fill="#dcd7cd"/>
+  <polygon points="380,620 1000,620 1000,1000 380,1000" fill="#bab3a6"/>
+  <polygon points="380,160 830,160 380,620" fill="#f7f4ed" opacity="0.72"/>
+  <rect x="610" y="340" width="210" height="280" fill="#1e1d1a"/>
+  <polygon points="610,620 820,620 1000,790 610,790" fill="#2d2b28" opacity="0.34"/>
+  <line x1="0" y1="620" x2="1000" y2="620" stroke="#181715" stroke-width="2" opacity="0.4"/>
+  <rect width="1000" height="1000" filter="url(#sq)"/>
+</svg>
+`.trim());
+
+export const PLATE_PORTRAIT_LIGHT = svgDataUrl(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200">
+  <defs>
+    <linearGradient id="pl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2c2b29"/>
+      <stop offset="52%" stop-color="#1d1c1b"/>
+      <stop offset="100%" stop-color="#121110"/>
+    </linearGradient>
+    <filter id="pf"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0"/></filter>
+  </defs>
+  <rect width="900" height="1200" fill="url(#pl)"/>
+  <polygon points="180,0 590,0 740,1200 280,1200" fill="#e9e3d6" opacity="0.16"/>
+  <rect x="240" y="210" width="420" height="580" fill="none" stroke="#e9e3d6" stroke-width="1.5" opacity="0.45"/>
+  <line x1="450" y1="210" x2="450" y2="790" stroke="#e9e3d6" stroke-width="1" opacity="0.35"/>
+  <line x1="240" y1="500" x2="660" y2="500" stroke="#e9e3d6" stroke-width="1" opacity="0.35"/>
+  <polygon points="240,790 660,790 830,1200 320,1200" fill="#ece6d8" opacity="0.12"/>
+  <rect x="330" y="960" width="240" height="12" fill="#e9e3d6" opacity="0.42"/>
+  <rect width="900" height="1200" filter="url(#pf)"/>
+</svg>
+`.trim());

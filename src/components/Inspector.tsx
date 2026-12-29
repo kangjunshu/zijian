@@ -584,7 +584,7 @@ export const Inspector: React.FC<InspectorProps> = ({
                       <button
                         type="button"
                         style={{ background: 'none', border: 'none', padding: 0, textAlign: 'left', flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
-                        onClick={() => onApplyCandidate(h.templateId, h.overrides, h.seed, h.label)}
+                        onClick={() => onApplyCandidate(h.templateId, h.overrides as unknown as DesignOverrides, h.seed, h.label)}
                         title={h.label}
                       >
                         {h.label}

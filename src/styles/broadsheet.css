@@ -1,0 +1,720 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   字间 · 大开本报纸物理版面样式表 (broadsheet.css)
+   严禁：圆角卡片、渐变、毛玻璃、胶囊标签、伪粗体（font-synthesis: none）
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.bs-sheet {
+  --bs-paper: #f5f2ea;
+  --bs-surface: #ebe6da;
+  --bs-ink: #171614;
+  --bs-muted: #57524a;
+  --bs-rule: #bfb8aa;
+  --bs-accent: #8e2b20;
+  --bs-body-font: "Noto Serif SC", "Songti SC", serif;
+  --bs-head-font: "Noto Serif SC", "Songti SC", serif;
+  --bs-meta-font: "Noto Sans SC", "PingFang SC", sans-serif;
+  --bs-body-size: 10.2pt;
+  --bs-line-height: 1.66;
+  --bs-letter-spacing: 0.005em;
+  --bs-para-gap: 0.28em;
+  --bs-indent: 2em;
+  --bs-align: justify;
+  --bs-lead-pt: 58pt;
+  --bs-sec-pt: 26pt;
+  --bs-deck-pt: 15pt;
+  --bs-quote-pt: 21pt;
+  --bs-meta-pt: 9pt;
+  --bs-head-weight: 700;
+  --bs-body-weight: 400;
+  --bs-gutter: 6mm;
+  --bs-baseline: 5.5mm;
+
+  position: relative;
+  box-sizing: border-box;
+  background: var(--bs-paper);
+  color: var(--bs-ink);
+  font-family: var(--bs-body-font);
+  font-size: var(--bs-body-size);
+  line-height: var(--bs-line-height);
+  letter-spacing: var(--bs-letter-spacing);
+  font-weight: var(--bs-body-weight);
+  font-synthesis: none;
+  overflow: hidden;
+  box-shadow: 0 3px 16px rgba(18, 15, 11, 0.14), 0 18px 48px rgba(18, 15, 11, 0.12);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  hanging-punctuation: allow-end;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+/* Optional real newspaper column & baseline grid guides */
+.bs-sheet.show-grid-guides .bs-guide-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(142, 43, 32, 0.045);
+  border-left: 0.5pt dashed rgba(142, 43, 32, 0.32);
+  border-right: 0.5pt dashed rgba(142, 43, 32, 0.32);
+  pointer-events: none;
+  z-index: 40;
+}
+
+.bs-sheet.show-grid-guides .bs-guide-baseline {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent calc(var(--bs-baseline) - 0.35pt),
+    rgba(29, 60, 88, 0.12) calc(var(--bs-baseline) - 0.35pt),
+    rgba(29, 60, 88, 0.12) var(--bs-baseline)
+  );
+  pointer-events: none;
+  z-index: 39;
+}
+
+/* Module base */
+.bs-mod {
+  position: absolute;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* ─── MASTHEAD (报头) ─── */
+.bs-masthead {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 2.5mm;
+}
+
+.bs-mast-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--bs-meta-font);
+  font-size: var(--bs-meta-pt);
+  color: var(--bs-muted);
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+}
+
+.bs-mast-title {
+  font-family: var(--bs-head-font);
+  font-weight: var(--bs-head-weight);
+  font-size: 38pt;
+  line-height: 1.08;
+  letter-spacing: 0.14em;
+  color: var(--bs-ink);
+  text-align: center;
+  margin: auto 0;
+}
+
+.bs-mast-classic-double-rule {
+  border-top: 2.2pt solid var(--bs-ink);
+  border-bottom: 2.8pt double var(--bs-ink);
+  padding: 3mm 0 2.5mm;
+}
+.bs-mast-classic-double-rule .bs-mast-meta-row:last-child {
+  border-top: 0.6pt solid var(--bs-ink);
+  padding-top: 1.8mm;
+}
+
+.bs-mast-modern-bar {
+  border-top: 5pt solid var(--bs-accent);
+  border-bottom: 1.4pt solid var(--bs-ink);
+  padding-top: 2.5mm;
+}
+.bs-mast-modern-bar .bs-mast-title {
+  text-align: left;
+  letter-spacing: 0.06em;
+  font-size: 34pt;
+}
+
+.bs-mast-swiss-flush {
+  border-bottom: 2pt solid var(--bs-ink);
+  padding-bottom: 2mm;
+}
+.bs-mast-swiss-flush .bs-mast-title {
+  text-align: left;
+  letter-spacing: -0.01em;
+  font-size: 32pt;
+}
+
+.bs-mast-boxed-press {
+  border: 1.6pt solid var(--bs-ink);
+  padding: 2.5mm 5mm;
+}
+.bs-mast-boxed-press .bs-mast-title {
+  font-size: 34pt;
+  letter-spacing: 0.16em;
+}
+
+.bs-mast-heavy-block {
+  background: var(--bs-ink);
+  color: var(--bs-paper);
+  padding: 3.5mm 6mm;
+}
+.bs-mast-heavy-block .bs-mast-title,
+.bs-mast-heavy-block .bs-mast-meta-row {
+  color: var(--bs-paper);
+}
+.bs-mast-heavy-block .bs-mast-title {
+  text-align: left;
+  letter-spacing: 0.06em;
+}
+
+.bs-mast-salmon-ledger {
+  border-top: 1.2pt solid var(--bs-ink);
+  border-bottom: 3pt double var(--bs-ink);
+  padding: 2.5mm 0;
+}
+.bs-mast-salmon-ledger .bs-mast-title {
+  letter-spacing: 0.18em;
+  color: var(--bs-ink);
+}
+
+.bs-mast-editorial-minimal {
+  border-bottom: 0.8pt solid var(--bs-ink);
+  padding-bottom: 2.5mm;
+}
+.bs-mast-editorial-minimal .bs-mast-title {
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  font-size: 30pt;
+}
+
+.bs-mast-eastern-vertical {
+  border-top: 1.2pt solid var(--bs-ink);
+  border-bottom: 1.8pt solid var(--bs-ink);
+  padding: 2.5mm 0;
+}
+.bs-mast-eastern-vertical .bs-mast-title {
+  letter-spacing: 0.28em;
+  font-size: 36pt;
+}
+
+/* ─── FOLIO BAR (内版页眉) ─── */
+.bs-folio-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1.2pt solid var(--bs-ink);
+  padding-bottom: 1.6mm;
+  font-family: var(--bs-meta-font);
+  font-size: var(--bs-meta-pt);
+  color: var(--bs-ink);
+  letter-spacing: 0.06em;
+}
+.bs-folio-bar .bs-folio-num {
+  font-weight: 700;
+  color: var(--bs-accent);
+  font-variant-numeric: tabular-nums;
+}
+.bs-folio-bar .bs-folio-mid {
+  color: var(--bs-muted);
+}
+
+/* ─── HEADLINE (主标题/章节头) ─── */
+.bs-headline {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.5mm 0;
+  border-bottom: 0.75pt solid var(--bs-rule);
+}
+
+.bs-headline.is-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  border-bottom: none;
+  border-left: 0.75pt solid var(--bs-rule);
+  padding: 4mm 3.5mm;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.bs-hl-kicker {
+  font-family: var(--bs-meta-font);
+  font-size: var(--bs-meta-pt);
+  font-weight: 600;
+  color: var(--bs-accent);
+  letter-spacing: 0.1em;
+  margin-bottom: 2mm;
+}
+
+.bs-hl-title {
+  font-family: var(--bs-head-font);
+  font-weight: var(--bs-head-weight);
+  font-size: var(--bs-lead-pt);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--bs-ink);
+  margin: 0;
+  text-wrap: balance;
+}
+
+.bs-headline.is-chapter .bs-hl-title {
+  font-size: calc(var(--bs-sec-pt) * 1.4);
+  line-height: 1.18;
+}
+
+.bs-headline.is-vertical .bs-hl-title {
+  font-size: calc(var(--bs-lead-pt) * 0.76);
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+}
+
+.bs-hl-deck {
+  font-family: var(--bs-body-font);
+  font-size: var(--bs-deck-pt);
+  line-height: 1.42;
+  color: var(--bs-muted);
+  margin: 2.8mm 0 0;
+}
+
+.bs-hl-byline {
+  font-family: var(--bs-meta-font);
+  font-size: var(--bs-meta-pt);
+  color: var(--bs-ink);
+  margin-top: 3mm;
+  padding-top: 1.8mm;
+  border-top: 0.5pt solid var(--bs-rule);
+  letter-spacing: 0.04em;
+}
+
+.bs-headline.hl-accent-top {
+  border-top: 2.6pt solid var(--bs-accent);
+  padding-top: 3mm;
+}
+
+.bs-headline.ht-framed-banner {
+  border: 1.2pt solid var(--bs-ink);
+  padding: 4mm 6mm;
+  background: var(--bs-surface);
+}
+
+.bs-headline.ht-ruled-band {
+  border-top: 2pt solid var(--bs-ink);
+  border-bottom: 1.2pt solid var(--bs-ink);
+  padding: 3.5mm 0;
+}
+
+.bs-headline.ht-left-anchor {
+  border-left: 3pt solid var(--bs-accent);
+  padding-left: 5mm;
+}
+
+.bs-headline.ht-oversized-grotesk .bs-hl-title {
+  font-size: calc(var(--bs-lead-pt) * 1.12);
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+}
+
+/* ─── HERO MEDIA (主图版) ─── */
+.bs-hero-media {
+  display: flex;
+  flex-direction: column;
+  padding: 2mm 0;
+}
+
+.bs-hero-media.mod-bordered {
+  border: 0.6pt solid var(--bs-rule);
+  padding: 2.5mm;
+  background: var(--bs-surface);
+}
+
+.bs-hero-media img {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  object-fit: cover;
+  display: block;
+}
+
+.bs-hero-caption {
+  font-family: var(--bs-meta-font);
+  font-size: calc(var(--bs-meta-pt) * 0.96);
+  line-height: 1.45;
+  color: var(--bs-muted);
+  margin-top: 2mm;
+  padding-top: 1.2mm;
+  border-top: 0.5pt solid var(--bs-rule);
+  flex-shrink: 0;
+}
+
+/* ─── PULL QUOTE (跨栏大字引文) ─── */
+.bs-pullquote {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4mm 5mm;
+  border-top: 2pt solid var(--bs-accent);
+  border-bottom: 0.8pt solid var(--bs-rule);
+}
+
+.bs-pullquote.mod-rule-box {
+  border: 0.8pt solid var(--bs-ink);
+  border-top: 2.4pt solid var(--bs-ink);
+}
+
+.bs-pq-text {
+  font-family: var(--bs-head-font);
+  font-size: var(--bs-quote-pt);
+  line-height: 1.42;
+  font-weight: 600;
+  color: var(--bs-ink);
+}
+
+.bs-pq-cite {
+  margin-top: 2.5mm;
+  font-family: var(--bs-meta-font);
+  font-size: var(--bs-meta-pt);
+  color: var(--bs-muted);
+}
+
+/* ─── AUX RAIL (辅助导览与索引栏) ─── */
+.bs-aux-rail {
+  padding: 3.5mm 4mm;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5mm;
+  font-family: var(--bs-meta-font);
+  font-size: var(--bs-meta-pt);
+  line-height: 1.5;
+}
+
+.bs-aux-rail.mod-shaded {
+  background: var(--bs-surface);
+  border-top: 2pt solid var(--bs-ink);
+}
+
+.bs-aux-rail.mod-rule-box {
+  border: 0.8pt solid var(--bs-ink);
+}
+
+.bs-aux-title {
+  font-weight: 700;
+  font-size: calc(var(--bs-meta-pt) * 1.05);
+  color: var(--bs-accent);
+  padding-bottom: 1.8mm;
+  border-bottom: 0.6pt solid var(--bs-ink);
+  letter-spacing: 0.08em;
+}
+
+.bs-aux-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 3mm;
+  border-bottom: 0.4pt dotted var(--bs-rule);
+  padding-bottom: 1.6mm;
+  color: var(--bs-ink);
+}
+
+.bs-aux-pg {
+  color: var(--bs-muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+/* ─── TEXT FLOW SLOT (独立单栏/分段流动槽位) ─── */
+.bs-slot {
+  position: absolute;
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.bs-slot.is-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  display: block;
+  font-feature-settings: "vert" 1, "vrt2" 1, "kern" 1;
+}
+
+/* Column rule drawn in the exact gutter beside slots */
+.bs-gutter-rule {
+  position: absolute;
+  pointer-events: none;
+}
+.bs-gutter-rule.cr-hairline {
+  border-left: 0.5pt solid var(--bs-rule);
+}
+.bs-gutter-rule.cr-double {
+  border-left: 1.8pt double var(--bs-rule);
+}
+.bs-gutter-rule.cr-dotted {
+  border-left: 0.75pt dotted var(--bs-rule);
+}
+.bs-gutter-rule.cr-accent {
+  border-left: 0.8pt solid var(--bs-accent);
+  opacity: 0.55;
+}
+
+/* ─── FLOW FRAGMENTS ─── */
+.bs-p {
+  margin: 0 0 var(--bs-para-gap) 0;
+  text-indent: var(--bs-indent);
+  text-align: var(--bs-align);
+  font-size: var(--bs-body-size);
+  line-height: var(--bs-line-height);
+  orphans: 2;
+  widows: 2;
+}
+
+.bs-p.is-cont {
+  text-indent: 0;
+}
+
+.bs-slot.is-vertical .bs-p {
+  margin: 0 0 0 var(--bs-para-gap);
+  text-indent: var(--bs-indent);
+}
+
+.bs-p.has-dropcap::first-letter {
+  float: left;
+  font-family: var(--bs-head-font);
+  font-weight: 700;
+  font-size: 2.35em;
+  line-height: 0.96;
+  padding-right: 0.16em;
+  padding-top: 0.04em;
+  color: var(--bs-ink);
+}
+
+.bs-p.dropcap-3::first-letter {
+  font-size: 3.1em;
+  line-height: 0.92;
+}
+
+.bs-h {
+  font-family: var(--bs-head-font);
+  font-weight: var(--bs-head-weight);
+  color: var(--bs-ink);
+  margin: 0.9em 0 0.4em;
+  line-height: 1.28;
+  break-after: avoid;
+}
+
+.bs-h1 {
+  font-size: calc(var(--bs-body-size) * 1.9);
+  border-top: 1.4pt solid var(--bs-ink);
+  padding-top: 2mm;
+  margin-top: 0.6em;
+}
+.bs-h2 {
+  font-size: calc(var(--bs-body-size) * 1.32);
+  border-bottom: 0.5pt solid var(--bs-rule);
+  padding-bottom: 1mm;
+}
+.bs-h3 {
+  font-size: calc(var(--bs-body-size) * 1.12);
+  color: var(--bs-accent);
+}
+
+.bs-slot.is-vertical .bs-h1 {
+  border-top: none;
+  border-right: 1.4pt solid var(--bs-ink);
+  padding: 0 2mm 0 0;
+  margin: 0 0.4em 0 0.8em;
+}
+
+.bs-quote {
+  margin: 0.65em 0;
+  padding: 2mm 3.5mm;
+  border-left: 2pt solid var(--bs-accent);
+  color: var(--bs-muted);
+  font-size: 0.96em;
+  line-height: 1.62;
+}
+.bs-quote-cite {
+  text-align: right;
+  font-family: var(--bs-meta-font);
+  font-size: 0.85em;
+  margin-top: 1.2mm;
+}
+
+.bs-poem {
+  margin: 0.7em 0;
+  padding-left: 3mm;
+  white-space: pre-wrap;
+  line-height: 1.92;
+  border-left: 0.8pt solid var(--bs-rule);
+}
+
+.bs-fig {
+  margin: 0.5em 0 0.7em;
+  padding: 0;
+}
+.bs-fig img {
+  width: 100%;
+  max-height: 92mm;
+  object-fit: cover;
+  display: block;
+}
+.bs-fig figcaption {
+  font-family: var(--bs-meta-font);
+  font-size: calc(var(--bs-meta-pt) * 0.9);
+  color: var(--bs-muted);
+  margin-top: 1.2mm;
+  line-height: 1.4;
+}
+
+.bs-list {
+  margin: 0.35em 0 0.6em;
+  padding-left: 1.4em;
+}
+.bs-list li {
+  margin: 0.18em 0;
+}
+
+.bs-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5em 0;
+  font-family: var(--bs-meta-font);
+  font-size: calc(var(--bs-meta-pt) * 0.92);
+  line-height: 1.4;
+}
+.bs-table th,
+.bs-table td {
+  border-top: 0.5pt solid var(--bs-rule);
+  border-bottom: 0.5pt solid var(--bs-rule);
+  padding: 1.2mm 1.5mm;
+  text-align: left;
+}
+.bs-table th {
+  border-top: 1pt solid var(--bs-ink);
+  border-bottom: 0.8pt solid var(--bs-ink);
+  background: var(--bs-surface);
+  font-weight: 700;
+}
+
+.bs-divider {
+  border: 0;
+  border-top: 0.6pt solid var(--bs-rule);
+  margin: 2.5mm 0;
+}
+
+.bs-fn-ref {
+  font-family: var(--bs-meta-font);
+  font-size: 0.68em;
+  vertical-align: super;
+  line-height: 0;
+  color: var(--bs-accent);
+  font-weight: 600;
+}
+
+.bs-slot-footnotes {
+  margin-top: auto;
+  padding-top: 1.8mm;
+  border-top: 0.6pt solid var(--bs-ink);
+  font-family: var(--bs-meta-font);
+  font-size: calc(var(--bs-meta-pt) * 0.86);
+  line-height: 1.45;
+  color: var(--bs-muted);
+}
+
+/* Continuation tags (下转第 X 版 / 承上版) */
+.bs-cont-badge {
+  position: absolute;
+  font-family: var(--bs-meta-font);
+  font-size: calc(var(--bs-meta-pt) * 0.9);
+  font-weight: 600;
+  color: var(--bs-accent);
+  letter-spacing: 0.06em;
+  background: var(--bs-paper);
+  padding: 0.5mm 2mm;
+  border: 0.5pt solid var(--bs-rule);
+  z-index: 10;
+}
+.bs-cont-badge.is-bottom {
+  bottom: 4mm;
+  right: 18mm;
+}
+.bs-cont-badge.is-top {
+  top: 4mm;
+  right: 18mm;
+}
+
+/* ─── COLOPHON (结束版版权与说明) ─── */
+.bs-colophon {
+  border-top: 1.6pt solid var(--bs-ink);
+  border-bottom: 0.8pt solid var(--bs-rule);
+  padding: 4mm 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8mm;
+  font-family: var(--bs-meta-font);
+  font-size: var(--bs-meta-pt);
+  line-height: 1.7;
+  color: var(--bs-muted);
+}
+
+.bs-colophon strong {
+  color: var(--bs-ink);
+  font-size: calc(var(--bs-meta-pt) * 1.1);
+}
+
+/* Tier divider for vertical eastern newspapers */
+.bs-tier-rule {
+  position: absolute;
+  border-top: 0.7pt solid var(--bs-ink);
+  pointer-events: none;
+}
+
+/* ─── VECTOR PDF PRINT RULES ─── */
+.zijian-print-portal {
+  display: none;
+}
+
+@media print {
+  html,
+  body,
+  #root {
+    margin: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    width: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body.zijian-printing .studio-shell,
+  body.zijian-printing .modal-backdrop,
+  body.zijian-printing .zijian-export-staging {
+    display: none !important;
+  }
+
+  body.zijian-printing .zijian-print-portal {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body.zijian-printing .zijian-print-portal .bs-sheet {
+    box-shadow: none !important;
+    margin: 0 !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  body.zijian-printing .zijian-print-portal .bs-sheet:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  body.zijian-printing .bs-sheet.show-grid-guides .bs-guide-track,
+  body.zijian-printing .bs-sheet.show-grid-guides .bs-guide-baseline {
+    display: none !important;
+  }
+}

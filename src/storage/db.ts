@@ -1,13 +1,13 @@
 import Dexie, { type Table } from 'dexie';
 import type { ManuscriptDoc } from '../model/document';
-import type { DesignOverrides } from '../templates/schema';
+import type { NewspaperOverrides } from '../templates/newspaperSchema';
 
 export interface ProjectRecord {
   id: string;
   name: string;
   schemaVersion: number;
   templateId: string;
-  overrides: DesignOverrides;
+  overrides: NewspaperOverrides & Record<string, unknown>;
   seed: string;
   manuscript: ManuscriptDoc;
   favorite?: boolean;
@@ -22,7 +22,7 @@ export interface SnapshotRecord {
   label: string;
   createdAt: number;
   templateId: string;
-  overrides: DesignOverrides;
+  overrides: NewspaperOverrides & Record<string, unknown>;
   seed: string;
   manuscript: ManuscriptDoc;
 }
@@ -33,7 +33,7 @@ export interface RandomHistoryRecord {
   seed: string;
   label: string;
   templateId: string;
-  overrides: DesignOverrides;
+  overrides: NewspaperOverrides & Record<string, unknown>;
   favorite?: boolean;
   createdAt: number;
 }

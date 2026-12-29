@@ -34,6 +34,20 @@ import {
 } from '../model/converters';
 import { countChars, type ManuscriptDoc, type ManuscriptMeta } from '../model/document';
 import { SAMPLE_LIBRARY } from '../data/samples';
+import {
+  createSample10kHumanities,
+  createSample5kLiterary,
+  createSample8PagesBroadsheet,
+  createSamplePhotoCulture,
+} from '../data/broadsheetSamples';
+
+const BROADSHEET_SAMPLE_ITEMS = [
+  { id: 'bs-8pages', label: '样报四 · 一条海岸线的十二个切片（连续八版）', create: createSample8PagesBroadsheet },
+  { id: 'bs-5k-lit', label: '样报一 · 退潮后的长堤（5000 字纯文学）', create: createSample5kLiterary },
+  { id: 'bs-10k-hum', label: '样报二 · 光影渡口与缓慢的城（1 万字人文）', create: createSample10kHumanities },
+  { id: 'bs-photo', label: '样报三 · 海岸与影棚（摄影文化报）', create: createSamplePhotoCulture },
+  ...SAMPLE_LIBRARY,
+];
 
 export interface EditorPaneProps {
   doc: ManuscriptDoc;
@@ -203,7 +217,7 @@ export const EditorPane: React.FC<EditorPaneProps> = ({
           }}
         >
           <option value="">切换样稿…</option>
-          {SAMPLE_LIBRARY.map(s => (
+          {BROADSHEET_SAMPLE_ITEMS.map(s => (
             <option key={s.id} value={s.id}>
               {s.label}
             </option>
